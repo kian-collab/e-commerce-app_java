@@ -32,7 +32,7 @@ A production-ready, containerized e-commerce web application built with **Spring
 
 ```
 ecommerce-app/
-├── src/main/java/com/ecommerce/
+├── src/main/java/
 │   ├── EcommerceApplication.java      # Entry point
 │   ├── model/                         # JPA Entities (Tier 3)
 │   │   ├── Product.java
