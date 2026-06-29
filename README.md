@@ -67,7 +67,7 @@ ecommerce-app/
 │   ├── application-prod.properties    # Prod config (MySQL)
 │   └── data.sql                       # Seed data
 ├── Dockerfile
-├── docker-compose.yml
+├── docker-stack.yml
 ├── Jenkinsfile
 └── pom.xml
 ```
