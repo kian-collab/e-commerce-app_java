@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Users — ShopEase</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a class="brand" href="/">🛒 ShopEase</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/orders">Orders</a>
+            <a href="/users" class="active">Users</a>
+        </div>
+    </div>
+</nav>
+
+<div class="page-header">
+    <div class="container">
+        <h1>Customers</h1>
+        <p>Registered users of the store</p>
+    </div>
+</div>
+
+<div class="container page-body">
+    <div class="card">
+        <h2 class="card-title">Registered Customers (<span th:text="${#lists.size(users)}">0</span>)</h2>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.id}">—</td>
+                        <td><strong th:text="${user.name}">—</strong></td>
+                        <td th:text="${user.email}">—</td>
+                        <td th:text="${user.phone ?: '—'}">—</td>
+                        <td th:text="${user.address ?: '—'}">—</td>
+                        <td th:text="${#temporals.format(user.createdAt, 'dd MMM yyyy')}">—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container"><p>© 2024 ShopEase</p></div>
+</footer>
+</body>
+</html>
+

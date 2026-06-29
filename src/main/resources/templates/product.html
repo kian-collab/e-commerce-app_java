@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Products — ShopEase</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a class="brand" href="/">🛒 ShopEase</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products" class="active">Products</a>
+            <a href="/orders">Orders</a>
+            <a href="/users">Users</a>
+        </div>
+    </div>
+</nav>
+
+<div class="page-header">
+    <div class="container">
+        <h1>All Products</h1>
+
+        <!-- Search Bar -->
+        <form action="/products" method="get" class="search-form">
+            <input type="text" name="search" placeholder="Search products..."
+                   th:value="${searchQuery}" class="search-input"/>
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a href="/products" class="btn btn-outline" th:if="${searchQuery != null}">Clear</a>
+        </form>
+
+        <!-- Search result message -->
+        <p th:if="${searchQuery != null}" class="search-info">
+            Showing results for: <strong th:text="${searchQuery}"></strong>
+            (<span th:text="${#lists.size(products)}">0</span> found)
+        </p>
+    </div>
+</div>
+
+<div class="container page-body">
+    <div class="page-layout">
+
+        <!-- Sidebar - Categories -->
+        <aside class="sidebar">
+            <h3>Categories</h3>
+            <ul class="cat-list">
+                <li><a href="/products" class="cat-link">All Products</a></li>
+                <li th:each="cat : ${categories}">
+                    <a th:href="@{/products(category=${cat.id})}"
+                       th:text="${cat.name}"
+                       class="cat-link">Category</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Product Grid -->
+        <main class="main-content">
+            <div th:if="${#lists.isEmpty(products)}" class="empty-state">
+                <span>😕</span>
+                <p>No products found. Try a different search.</p>
+                <a href="/products" class="btn btn-primary">Show All</a>
+            </div>
+
+            <div class="product-grid" th:unless="${#lists.isEmpty(products)}">
+                <div th:each="product : ${products}" class="product-card">
+                    <div class="product-img-wrap">
+                        <div class="product-img-placeholder">
+                            <span th:text="${
+                                product.category.name == 'Electronics' ? '💻' :
+                                product.category.name == 'Clothing'    ? '👕' :
+                                product.category.name == 'Books'       ? '📚' : '🏠'}">📦</span>
+                        </div>
+                        <span class="badge-stock" th:if="${product.inStock}">In Stock</span>
+                        <span class="badge-out" th:unless="${product.inStock}">Out of Stock</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat" th:text="${product.category.name}">Category</span>
+                        <h3 class="product-name" th:text="${product.name}">Name</h3>
+                        <p class="product-desc" th:text="${product.description}">Desc</p>
+                        <div class="product-footer">
+                            <span class="product-price"
+                                  th:text="'₹' + ${#numbers.formatDecimal(product.price, 1, 'COMMA', 0, 'POINT')}">
+                                ₹0
+                            </span>
+                            <a th:href="@{/products/{id}(id=${product.id})}" class="btn btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2024 ShopEase · Spring Boot + MySQL</p>
+    </div>
+</footer>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
+
